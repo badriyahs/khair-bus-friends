@@ -174,7 +174,7 @@
     // where to buy it: the seller's number, straight to a WhatsApp chat with him
     const shop = li.querySelector('.choice-shop'), sold = it.shop || {};
     const chat = isOpen() ? whatsapp(sold.phone, `السلام عليكم، أبي أشتري ${it.name} حق ${ini.title}`) : '';
-    li.classList.toggle('has-shop', !!chat);
+    li.classList.toggle('has-shop', !!it.shop);
     shop.hidden = !chat;
     if (chat) {
       shop.href = chat;
