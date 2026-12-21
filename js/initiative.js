@@ -142,6 +142,7 @@
         <span class="choice-unit"></span>
         <span class="choice-size" hidden></span>
       </button>
+      <a class="choice-shop" target="_blank" rel="noopener" hidden>${icon('chat', 18)}<span></span><b dir="ltr"></b></a>
       <span class="mine-badge" dir="ltr" hidden></span>
       <div class="choice-foot">
         <div class="bar"><span class="bar-fill"></span><span class="bar-mine"></span></div>
@@ -170,6 +171,16 @@
     const size = li.querySelector('.choice-size');
     size.hidden = !it.size;
     size.textContent = it.size || '';
+    // where to buy it: the seller's number, straight to a WhatsApp chat with him
+    const shop = li.querySelector('.choice-shop'), sold = it.shop || {};
+    const chat = isOpen() ? whatsapp(sold.phone, `السلام عليكم، أبي أشتري ${it.name} حق ${ini.title}`) : '';
+    li.classList.toggle('has-shop', !!chat);
+    shop.hidden = !chat;
+    if (chat) {
+      shop.href = chat;
+      shop.querySelector('span').textContent = `تقدر تشتريه من ${sold.name || 'هني'}`;
+      shop.querySelector('b').textContent = sold.phone;
+    }
     const img = li.querySelector('.choice-img img'), src = it.img || 'img/logo-180.png';
     if (img.getAttribute('src') !== src) img.src = src;
     img.classList.toggle('placeholder', !it.img);

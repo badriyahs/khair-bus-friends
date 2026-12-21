@@ -212,6 +212,13 @@ a.info-chip:active { transform: translateY(3px); box-shadow: none; }
 .choice-unit { color: var(--ink-soft); font-size: .85rem; }
 .choice-size { color: var(--muted); font-size: .8rem; line-height: 1.2; }
 .choice-size[hidden] { display: none; }
+/* an item with a seller gets the full row, and his WhatsApp under it */
+.choice.has-shop { grid-column: 1 / -1; }
+.choice.has-shop .choice-img { width: min(100%, 270px); }
+.choice-shop { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px 7px; margin: 2px 12px 10px; padding: 9px 12px; border-radius: 16px 9px 18px 10px / 10px 16px 9px 18px; background: var(--green-soft, #e6f6e4); color: var(--green-dark); font-size: .98rem; font-weight: 700; text-align: center; text-decoration: none; }
+.choice-shop[hidden] { display: none; }
+.choice-shop .ic { flex: none; }
+.choice-shop:active { transform: translateY(2px); }
 .choice-foot { display: flex; flex-direction: column; gap: 8px; padding: 2px 12px 12px; }
 .choice .bar { height: 10px; }
 .choice-left { margin: 0; color: var(--ink-soft); font-size: .92rem; font-weight: 700; text-align: center; }

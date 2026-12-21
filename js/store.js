@@ -4,7 +4,7 @@
    Live mode (Firebase config in js/config.js): Firestore, updating live for everyone.
 
    initiatives/{id}                 title, date, time, place, phone, photo (small image data URL), status, boxes, partner{name,logo},
-                                    items[{id,name,unit,needed,img,size?}]
+                                    items[{id,name,unit,needed,img,size?,shop?{name,phone}}]
    initiatives/{id}/pledges/{pid}   items[{id,qty}], extras[{name,qty}]   (public, no names)
    initiatives/{id}/people/{pid}    name                                  (team only) */
 window.Store = (function () {
@@ -26,7 +26,7 @@ window.Store = (function () {
 
   /* ---------- preview mode ---------- */
 
-  const KEY = 'kbf-preview-v11';
+  const KEY = 'kbf-preview-v12';
   const listeners = new Set();
   let mem = null;
 
@@ -77,7 +77,7 @@ window.Store = (function () {
         },
         'boxes-dec': {
           id: 'boxes-dec', title: 'تجهيز سلل غذائية مع IISE', date: '2026-12-05', time: '10:30 صباحاً', place: 'نعمتي',
-          map: 'https://maps.app.goo.gl/Q7sXsiZjRTsmjeUE7', phone: '94725505', status: 'open', createdAt: Date.now(),
+          map: 'https://maps.app.goo.gl/Q7sXsiZjRTsmjeUE7', phone: '94725505', status: 'closed', createdAt: Date.now(),
           photo: 'img/events/box-friend.png', boxes: 60,
           partner: { name: 'IISE Kuwait University Chapter', logo: 'img/partners/iise.png' },
           items: [
@@ -86,6 +86,15 @@ window.Store = (function () {
             box('tomato', 'معجون طماطم', 'علب', 480), { ...box('lentils', 'عدس', 'أكياس', 120), size: '900 جرام' },
             box('pasta', 'معكرونة', 'أكياس', 120), box('tea', 'شاي', 'علب', 60), box('dates', 'تمر', 'علب', 60),
             { ...box('oil', 'زيت', 'غراش', 120), size: '1 لتر' }, box('sugar', 'سكر', 'أكياس', 60)
+          ]
+        },
+        'winter-jan': {
+          id: 'winter-jan', title: 'كسوة الشتاء', date: '2027-01-07', time: '', place: '', phone: '94725505', status: 'open', createdAt: Date.now(),
+          photo: 'img/events/winter-friend.png',
+          items: [
+            { ...box('winter-set', 'طقم ملابس شتوية', 'أطقم', 200), shop: { name: '', phone: '' } },
+            { ...box('fatayer', 'فطاير', 'حبات', 200), size: 'كل حبة مغلفة بروحها' },
+            { ...box('karak', 'كرك', 'علب', 20), size: '10 ظروف بالعلبة' }
           ]
         }
       },
